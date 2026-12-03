@@ -32,7 +32,7 @@ function App() {
   const completed = assignments.filter(item => item.done).length;
   const pending = assignments.length - completed;
 
-  // Add and Delete Subject
+  // Subjects
   function addSubject() {
     if (newSubject.trim()) {
       setSubjects([...subjects, { name: newSubject.trim() }]);
@@ -41,10 +41,10 @@ function App() {
   }
 
   function deleteSubject(index) {
-    setSubjects(subjects.filter((_, i) => i !== index));
+    setSubjects(subjects.filter((item, i) => i !== index));
   }
 
-  // Add and Delete Assignment
+  // Assignments
   function addAssignment() {
     if (newAssignment.trim()) {
       setAssignments([...assignments, {
@@ -61,16 +61,16 @@ function App() {
   }
 
   function deleteAssignment(index) {
-    setAssignments(assignments.filter((_, i) => i !== index));
+    setAssignments(assignments.filter((item, i) => i !== index));
   }
 
   function toggleAssignment(index) {
-    const updated = [...assignments];
-    updated[index].done = !updated[index].done;
-    setAssignments(updated);
+    setAssignments(assignments.map((item, i) =>
+      i === index ? { ...item, done: !item.done } : item
+    ));
   }
 
-  // Add and Delete Study Goals
+  // Study Goals
   function addGoal() {
     if (newGoal.trim()) {
       setGoals([...goals, { name: newGoal.trim(), done: false }]);
@@ -79,13 +79,13 @@ function App() {
   }
 
   function deleteGoal(index) {
-    setGoals(goals.filter((_, i) => i !== index));
+    setGoals(goals.filter((item, i) => i !== index));
   }
 
   function toggleGoal(index) {
-    const updated = [...goals];
-    updated[index].done = !updated[index].done;
-    setGoals(updated);
+    setGoals(goals.map((item, i) =>
+      i === index ? { ...item, done: !item.done } : item
+    ));
   }
 
   const menu = [
@@ -104,89 +104,83 @@ function App() {
     ["Friday", "Web Development", "10:00 AM"]
   ];
 
-  // Reusable Styles
-  const card = "bg-white border border-slate-200/80 rounded-2xl p-6 shadow-sm";
-  const heading = "text-xl font-bold text-slate-800";
-  const muted = "text-sm text-slate-500";
-  const input = "w-full min-w-0 border border-slate-200 bg-slate-50 rounded-xl px-4 py-3 outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100";
-  const primaryBtn = "bg-teal-700 text-white px-5 py-3 rounded-xl font-semibold hover:bg-teal-800 transition";
-  const deleteBtn = "bg-red-50 text-red-600 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-red-100 transition";
+  // Simple reusable styles
+  const card = "bg-white border border-gray-200 rounded-xl p-5";
+  const heading = "text-xl font-bold text-gray-800";
+  const muted = "text-sm text-gray-500";
+  const input = "w-full border border-gray-300 rounded-lg p-3 outline-none focus:border-teal-600";
+  const primaryBtn = "bg-teal-700 text-white px-4 py-3 rounded-lg hover:bg-teal-800";
+  const deleteBtn = "bg-red-100 text-red-600 px-4 py-2 rounded-lg hover:bg-red-200";
 
   return (
-    <div className="min-h-screen bg-[#F4F7F7] flex flex-col md:flex-row">
+    <div className="min-h-screen bg-gray-100 flex flex-col md:flex-row">
 
       {/* Sidebar */}
-      <aside className="w-full md:w-64 bg-[#102A36] text-white p-6 md:min-h-screen">
+      <aside className="w-full md:w-60 bg-[#102A36] text-white p-5">
 
-        <div className="mb-10">
-          <h1 className="text-2xl font-bold tracking-wide">
-            My<span className="text-teal-400">Semester</span>
-          </h1>
+        <h1 className="text-2xl font-bold mb-2">
+          My<span className="text-teal-400">Semester</span>
+        </h1>
 
-          <p className="text-slate-400 text-sm mt-2">
-            Your academic workspace
-          </p>
-        </div>
-
-        <p className="text-xs font-bold text-slate-500 mb-4 tracking-widest">
-          WORKSPACE
+        <p className="text-gray-400 text-sm mb-8">
+          Your academic workspace
         </p>
 
-        <div className="flex md:flex-col gap-2 overflow-x-auto">
+        <p className="text-xs text-gray-400 mb-3">MENU</p>
+
+        <div className="flex flex-row md:flex-col gap-2 overflow-x-auto">
           {menu.map(item => (
             <button
               key={item[1]}
               onClick={() => setActivePage(item[1])}
-              className={`flex items-center gap-3 p-3 rounded-xl text-left whitespace-nowrap w-full transition ${
+              className={`p-3 rounded-lg text-left whitespace-nowrap ${
                 activePage === item[1]
-                  ? "bg-teal-700 text-white shadow-lg"
-                  : "text-slate-300 hover:bg-white/10"
+                  ? "bg-teal-700 text-white"
+                  : "text-gray-300 hover:bg-gray-700"
               }`}
             >
-              <span className="text-lg">{item[0]}</span>
-              {item[1]}
+              {item[0]} {item[1]}
             </button>
           ))}
         </div>
 
-        <div className="hidden md:block mt-20 border-t border-white/10 pt-6">
-          <p className="text-sm font-semibold text-teal-300">
-            STUDY SMART
-          </p>
-          <p className="text-sm text-slate-400 mt-2 leading-6">
-            Keep your subjects, deadlines and study plans organized.
+        <div className="hidden md:block mt-16 border-t border-gray-600 pt-5">
+          <p className="text-teal-400 font-semibold">STUDY SMART</p>
+          <p className="text-gray-400 text-sm mt-2">
+            Keep your subjects and assignments organized.
           </p>
         </div>
 
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 min-w-0 p-5 md:p-9">
+      <main className="flex-1 min-w-0 p-5 md:p-8">
 
         {/* Header */}
         <header className="flex flex-wrap justify-between items-center gap-4 mb-8">
 
           <div>
-            <p className="text-xs font-bold tracking-widest text-teal-700">
+            <p className="text-sm text-teal-700 font-semibold">
               MY ACADEMIC SPACE
             </p>
 
-            <h2 className="text-2xl md:text-3xl font-bold text-slate-800 mt-2">
+            <h2 className="text-3xl font-bold text-gray-800 mt-2">
               {activePage === "Dashboard" ? "Welcome Back!" : activePage}
             </h2>
 
-            <p className="text-slate-500 text-sm mt-2">
+            <p className="text-gray-500 text-sm mt-2">
               Manage your semester and stay on track.
             </p>
           </div>
 
-          <div className="flex items-center gap-3 bg-white border border-slate-200 rounded-xl px-4 py-3">
-            <div className="w-9 h-9 rounded-full bg-teal-100 text-teal-800 flex items-center justify-center font-bold">
+          <div className="flex items-center gap-3 bg-white p-3 rounded-lg border">
+            <div className="bg-teal-100 text-teal-800 rounded-full w-10 h-10 flex items-center justify-center font-bold">
               S
             </div>
+
             <div>
-              <p className="text-sm font-semibold text-slate-800">Student</p>
-              <p className="text-xs text-slate-400">Academic Account</p>
+              <p className="font-semibold text-gray-800">Student</p>
+              <p className="text-xs text-gray-500">Academic Account</p>
             </div>
           </div>
 
@@ -196,57 +190,42 @@ function App() {
         {activePage === "Dashboard" && (
           <>
 
-            {/* Welcome Banner */}
-            <div className="relative overflow-hidden bg-gradient-to-r from-[#102A36] to-[#17645F] rounded-3xl p-7 md:p-10 text-white mb-8">
+            {/* Welcome Section */}
+            <div className="bg-[#102A36] text-white rounded-xl p-7 mb-7">
 
-              <div className="relative z-10 max-w-xl">
-                <p className="text-teal-200 text-xs font-bold tracking-widest">
-                  YOUR ACADEMIC JOURNEY
-                </p>
+              <p className="text-teal-300 text-sm font-semibold">
+                YOUR ACADEMIC JOURNEY
+              </p>
 
-                <h2 className="text-3xl md:text-4xl font-bold mt-4 leading-tight">
-                  Make This Semester Count.
-                </h2>
+              <h2 className="text-3xl font-bold mt-4">
+                Make This Semester Count.
+              </h2>
 
-                <p className="text-slate-200 text-sm mt-4 leading-6">
-                  Organize your courses, manage assignments and achieve your academic goals.
-                </p>
+              <p className="text-gray-300 mt-3">
+                Organize your courses, assignments and study goals.
+              </p>
 
-                <button
-                  onClick={() => setActivePage("Assignments")}
-                  className="mt-6 bg-white text-[#102A36] px-6 py-3 rounded-xl font-bold hover:bg-teal-50 transition"
-                >
-                  Explore Assignments →
-                </button>
-              </div>
-
-              <div className="absolute -right-16 -top-20 w-72 h-72 border-[35px] border-white/10 rounded-full"></div>
-              <div className="absolute right-20 -bottom-32 w-64 h-64 border-[25px] border-white/10 rounded-full"></div>
+              <button
+                onClick={() => setActivePage("Assignments")}
+                className="bg-white text-[#102A36] px-5 py-3 rounded-lg font-semibold mt-5 hover:bg-gray-200"
+              >
+                Explore Assignments
+              </button>
 
             </div>
 
             {/* Statistics */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-7">
 
               {[
-                ["Total Subjects", subjects.length, "01"],
-                ["Assignments", assignments.length, "02"],
-                ["Pending Tasks", pending, "03"],
-                ["Completed", completed, "04"]
+                ["Total Subjects", subjects.length],
+                ["Assignments", assignments.length],
+                ["Pending Tasks", pending],
+                ["Completed", completed]
               ].map((item, index) => (
-                <div
-                  key={index}
-                  className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md hover:-translate-y-1 transition"
-                >
-                  <p className="text-xs text-teal-700 font-bold tracking-widest">
-                    {item[2]}
-                  </p>
-
-                  <p className="text-sm text-slate-500 mt-4">
-                    {item[0]}
-                  </p>
-
-                  <h3 className="text-3xl font-bold text-slate-800 mt-2">
+                <div key={index} className={card}>
+                  <p className={muted}>{item[0]}</p>
+                  <h3 className="text-3xl font-bold text-gray-800 mt-3">
                     {item[1]}
                   </h3>
                 </div>
@@ -255,30 +234,27 @@ function App() {
             </div>
 
             {/* My Subjects */}
-            <div className={`${card} mb-8`}>
+            <div className={`${card} mb-7`}>
 
               <div className="flex justify-between items-center">
                 <div>
                   <h3 className={heading}>My Subjects</h3>
-                  <p className={`${muted} mt-1`}>Your current courses</p>
+                  <p className={muted}>Your current courses</p>
                 </div>
 
                 <button
                   onClick={() => setActivePage("Subjects")}
-                  className="text-teal-700 text-sm font-bold hover:text-teal-900"
+                  className="text-teal-700 font-semibold"
                 >
                   View All →
                 </button>
               </div>
 
-              <div className="grid sm:grid-cols-2 gap-3 mt-6">
+              <div className="grid sm:grid-cols-2 gap-3 mt-5">
+
                 {subjects.slice(0, 4).map((subject, index) => (
-                  <div
-                    key={index}
-                    className="bg-[#F4F8F7] border border-slate-100 rounded-xl p-4 flex items-center gap-3"
-                  >
-                    <div className="w-2 h-10 bg-teal-600 rounded-full"></div>
-                    <p className="font-semibold text-slate-700">
+                  <div key={index} className="bg-gray-100 p-4 rounded-lg">
+                    <p className="font-semibold text-gray-700">
                       {subject.name}
                     </p>
                   </div>
@@ -287,38 +263,35 @@ function App() {
                 {subjects.length === 0 && (
                   <p className={muted}>No subjects added yet.</p>
                 )}
-              </div>
 
+              </div>
             </div>
 
             {/* Upcoming Assignments */}
             <div className={card}>
 
-              <div className="flex justify-between items-center mb-5">
+              <div className="flex justify-between items-center mb-4">
                 <div>
                   <h3 className={heading}>Upcoming Assignments</h3>
-                  <p className={`${muted} mt-1`}>Your pending academic work</p>
+                  <p className={muted}>Your pending work</p>
                 </div>
 
                 <button
                   onClick={() => setActivePage("Assignments")}
-                  className="text-teal-700 text-sm font-bold"
+                  className="text-teal-700 font-semibold"
                 >
                   View All →
                 </button>
               </div>
 
               {assignments.filter(item => !item.done).slice(0, 4).map((item, index) => (
-                <div
-                  key={index}
-                  className="flex flex-wrap justify-between items-center gap-3 border-b last:border-0 border-slate-100 py-4"
-                >
+                <div key={index} className="flex flex-wrap justify-between gap-3 border-b py-4 last:border-0">
                   <div>
-                    <p className="font-semibold text-slate-800">{item.name}</p>
+                    <p className="font-semibold text-gray-800">{item.name}</p>
                     <p className={muted}>{item.subject}</p>
                   </div>
 
-                  <span className="text-xs font-semibold bg-teal-50 text-teal-800 px-4 py-2 rounded-lg">
+                  <span className="text-sm bg-teal-100 text-teal-800 px-3 py-2 rounded-lg">
                     {item.date || "No date set"}
                   </span>
                 </div>
@@ -333,16 +306,17 @@ function App() {
           </>
         )}
 
-        {/* Subjects */}
+        {/* Subjects Page */}
         {activePage === "Subjects" && (
           <div className={card}>
 
             <h3 className={heading}>My Subjects</h3>
-            <p className={`${muted} mt-2 mb-6`}>
+            <p className={`${muted} mt-2 mb-5`}>
               Add and manage your semester courses.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-3 mb-7">
+            <div className="flex flex-col sm:flex-row gap-3 mb-6">
+
               <input
                 value={newSubject}
                 onChange={e => setNewSubject(e.target.value)}
@@ -354,18 +328,15 @@ function App() {
               <button onClick={addSubject} className={primaryBtn}>
                 + Add Subject
               </button>
+
             </div>
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
 
               {subjects.map((subject, index) => (
-                <div
-                  key={index}
-                  className="bg-[#F4F8F7] border border-slate-200 rounded-2xl p-5 hover:shadow-md transition"
-                >
-                  <div className="w-10 h-1 bg-teal-600 rounded-full mb-5"></div>
+                <div key={index} className="bg-gray-100 p-5 rounded-lg">
 
-                  <h4 className="font-bold text-slate-800">
+                  <h4 className="font-bold text-gray-800">
                     {subject.name}
                   </h4>
 
@@ -373,10 +344,11 @@ function App() {
 
                   <button
                     onClick={() => deleteSubject(index)}
-                    className={`${deleteBtn} mt-5`}
+                    className={`${deleteBtn} mt-4`}
                   >
                     Delete
                   </button>
+
                 </div>
               ))}
 
@@ -388,16 +360,16 @@ function App() {
           </div>
         )}
 
-        {/* Assignments */}
+        {/* Assignments Page */}
         {activePage === "Assignments" && (
           <div className={card}>
 
             <h3 className={heading}>Assignment Tracker</h3>
-            <p className={`${muted} mt-2 mb-6`}>
+            <p className={`${muted} mt-2 mb-5`}>
               Manage your assignments and deadlines.
             </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mb-7">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mb-6">
 
               <input
                 value={newAssignment}
@@ -412,6 +384,7 @@ function App() {
                 className={input}
               >
                 <option value="">Select Subject</option>
+
                 {subjects.map((subject, index) => (
                   <option key={index} value={subject.name}>
                     {subject.name}
@@ -433,42 +406,39 @@ function App() {
             </div>
 
             <div className="flex flex-wrap gap-3 mb-6">
-              <span className="bg-slate-100 text-slate-700 px-4 py-2 rounded-lg text-sm">
+
+              <span className="bg-gray-100 px-4 py-2 rounded-lg text-sm">
                 Total: {assignments.length}
               </span>
 
-              <span className="bg-teal-50 text-teal-800 px-4 py-2 rounded-lg text-sm">
+              <span className="bg-teal-100 text-teal-800 px-4 py-2 rounded-lg text-sm">
                 Completed: {completed}
               </span>
 
-              <span className="bg-amber-50 text-amber-700 px-4 py-2 rounded-lg text-sm">
+              <span className="bg-yellow-100 text-yellow-800 px-4 py-2 rounded-lg text-sm">
                 Pending: {pending}
               </span>
+
             </div>
 
             {assignments.map((item, index) => (
-              <div
-                key={index}
-                className="flex flex-wrap justify-between items-center gap-3 border border-slate-200 rounded-xl p-4 mb-3 hover:bg-slate-50 transition"
-              >
+              <div key={index} className="border rounded-lg p-4 mb-3 flex flex-wrap justify-between items-center gap-3">
+
                 <div>
-                  <h4 className={`font-semibold ${item.done ? "text-slate-400 line-through" : "text-slate-800"}`}>
+                  <h4 className={`font-semibold ${item.done ? "line-through text-gray-400" : "text-gray-800"}`}>
                     {item.name}
                   </h4>
 
-                  <p className={`${muted} mt-1`}>
+                  <p className={muted}>
                     {item.subject} · {item.date || "No due date"}
                   </p>
                 </div>
 
                 <div className="flex gap-2">
+
                   <button
                     onClick={() => toggleAssignment(index)}
-                    className={`px-4 py-2 rounded-lg text-sm font-semibold ${
-                      item.done
-                        ? "bg-teal-50 text-teal-800"
-                        : "bg-slate-100 text-slate-700 hover:bg-teal-50 hover:text-teal-800"
-                    }`}
+                    className="bg-teal-100 text-teal-800 px-3 py-2 rounded-lg text-sm"
                   >
                     {item.done ? "Completed" : "Mark Done"}
                   </button>
@@ -479,6 +449,7 @@ function App() {
                   >
                     Delete
                   </button>
+
                 </div>
               </div>
             ))}
@@ -490,49 +461,50 @@ function App() {
           </div>
         )}
 
-        {/* Timetable */}
+        {/* Timetable Page */}
         {activePage === "Timetable" && (
           <div className={card}>
 
             <h3 className={heading}>Weekly Timetable</h3>
-            <p className={`${muted} mt-2 mb-6`}>
+            <p className={`${muted} mt-2 mb-5`}>
               Your weekly class schedule.
             </p>
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
               {timetable.map((day, index) => (
-                <div
-                  key={index}
-                  className="bg-[#F4F8F7] border border-slate-200 rounded-2xl p-5 hover:shadow-md transition"
-                >
-                  <p className="text-teal-700 text-sm font-bold tracking-wide">
+                <div key={index} className="bg-gray-100 p-5 rounded-lg">
+
+                  <p className="text-teal-700 font-bold">
                     {day[0]}
                   </p>
 
-                  <h4 className="font-bold text-slate-800 mt-5">
+                  <h4 className="font-semibold text-gray-800 mt-4">
                     {day[1]}
                   </h4>
 
-                  <div className="mt-4 inline-block bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-600">
+                  <p className="text-gray-500 text-sm mt-3">
                     {day[2]}
-                  </div>
+                  </p>
+
                 </div>
               ))}
-            </div>
 
+            </div>
           </div>
         )}
 
-        {/* Study Goals */}
+        {/* Study Goals Page */}
         {activePage === "Study Goals" && (
           <div className={card}>
 
             <h3 className={heading}>My Study Goals</h3>
-            <p className={`${muted} mt-2 mb-6`}>
-              Set and manage your personal study goals.
+            <p className={`${muted} mt-2 mb-5`}>
+              Set and manage your study goals.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-3 mb-7">
+            <div className="flex flex-col sm:flex-row gap-3 mb-6">
+
               <input
                 value={newGoal}
                 onChange={e => setNewGoal(e.target.value)}
@@ -544,14 +516,14 @@ function App() {
               <button onClick={addGoal} className={primaryBtn}>
                 + Add Goal
               </button>
+
             </div>
 
             <div className="space-y-3">
+
               {goals.map((goal, index) => (
-                <div
-                  key={index}
-                  className="flex items-center gap-3 bg-[#F4F8F7] border border-slate-200 p-4 rounded-xl"
-                >
+                <div key={index} className="flex items-center gap-3 bg-gray-100 p-4 rounded-lg">
+
                   <input
                     type="checkbox"
                     checked={goal.done}
@@ -559,7 +531,7 @@ function App() {
                     className="w-5 h-5 accent-teal-700"
                   />
 
-                  <span className={`font-medium ${goal.done ? "text-slate-400 line-through" : "text-slate-700"}`}>
+                  <span className={`font-medium ${goal.done ? "line-through text-gray-400" : "text-gray-700"}`}>
                     {goal.name}
                   </span>
 
@@ -569,21 +541,21 @@ function App() {
                   >
                     Delete
                   </button>
+
                 </div>
               ))}
 
               {goals.length === 0 && (
                 <p className={muted}>No study goals added yet.</p>
               )}
-            </div>
 
+            </div>
           </div>
         )}
 
         {/* Footer */}
-        <footer className="text-center text-slate-400 text-sm mt-10 py-5 border-t border-slate-200">
-          MySemester © 2026
-          <p className="mt-2">Designed for better academic organization.</p>
+        <footer className="text-center text-gray-500 text-sm mt-8 py-5 border-t">
+          © 2026 MySemester
         </footer>
 
       </main>
